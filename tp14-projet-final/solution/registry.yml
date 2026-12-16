@@ -4,7 +4,7 @@
 #   docker stack deploy -c registry.yml tp14-infra
 services:
   registry:
-    image: registry:3.1.2
+    image: registry:3.1.4
     ports:
       # mode host : publié directement sur le nœud (cf. TP12 sur l'ingress mesh).
       - target: 5000

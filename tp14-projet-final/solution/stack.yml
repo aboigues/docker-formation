@@ -81,7 +81,7 @@ services:
         - traefik.http.services.shop.loadbalancer.server.port=8080
 
   traefik:
-    image: traefik:v3.7.17
+    image: traefik:v3.7.22
     command:
       - --providers.swarm.endpoint=unix:///var/run/docker.sock
       - --providers.swarm.exposedByDefault=false
@@ -120,7 +120,7 @@ services:
   # ===========================================================================
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --web.enable-lifecycle
@@ -148,11 +148,11 @@ services:
       mode: global
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     command: -config.file=/etc/loki/local-config.yaml
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.23.0
     user: root                       # nécessaire pour lire le socket Docker
     volumes:
       - ./alloy:/etc/alloy:ro

@@ -15,7 +15,7 @@ services:
 
   # --- MÉTRIQUES ---
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --web.enable-lifecycle
@@ -43,13 +43,13 @@ services:
 
   # --- LOGS ---
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     command: -config.file=/etc/loki/local-config.yaml  # config par défaut de l'image
     ports:
       - "3100:3100"
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.23.0
     user: root                       # nécessaire pour lire le socket Docker
     volumes:
       - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
